@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🏙️ Dubai Mall — Cinematic Interactive Sales Deck
 
 A premium, cinematic, browser-based interactive sales platform for **The Dubai Mall** — designed to drive leasing, sponsorship, and event partnership decisions through immersive storytelling.
@@ -224,3 +225,6 @@ href="mailto:your-real@email.com"
 
 This is a bespoke sales tool. All content is mock/representative data. 
 Dubai Mall is a trademark of Emaar Malls Management LLC.
+=======
+# dubai-mall-sales-deck
+>>>>>>> fe2b83f3575b0601cf914093106e5179ffbdf9e8
