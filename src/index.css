@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #0a0a0b;
+    color: #f5f0e8;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0a0b;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #c99a1a;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: rgba(201, 154, 26, 0.3);
+    color: #f5f0e8;
+  }
+}
+
+@layer components {
+  .gold-gradient {
+    background: linear-gradient(135deg, #c99a1a 0%, #e2ba2a 40%, #f4e490 70%, #c99a1a 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gold-shimmer {
+    background: linear-gradient(90deg, #c99a1a 0%, #f4e490 40%, #e2ba2a 60%, #c99a1a 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-card-gold {
+    background: rgba(201, 154, 26, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(201, 154, 26, 0.2);
+  }
+
+  .grain-overlay::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.12'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.15;
+    animation: grain 0.8s steps(1) infinite;
+  }
+
+  .section-label {
+    @apply font-mono text-xs tracking-[0.3em] uppercase text-gold-500;
+  }
+
+  .display-text {
+    @apply font-display font-light;
+  }
+
+  .nav-link {
+    @apply font-mono text-xs tracking-[0.2em] uppercase text-sand/50 hover:text-gold-400 transition-colors duration-300;
+  }
+
+  .btn-primary {
+    @apply relative overflow-hidden bg-gold-500 text-obsidian font-sans font-600 text-xs tracking-[0.25em] uppercase px-8 py-4;
+  }
+
+  .btn-ghost {
+    @apply border border-sand/20 text-sand font-sans font-normal text-xs tracking-[0.25em] uppercase px-8 py-4 hover:border-gold-500/60 hover:text-gold-400 transition-all duration-300;
+  }
+}
+
+@layer utilities {
+  .font-600 {
+    font-weight: 600;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom cursor */
+.cursor {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: #c99a1a;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  mix-blend-mode: difference;
+}
+
+.cursor-follower {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(201, 154, 26, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), width 0.4s, height 0.4s;
+}
+
+/* Horizontal scroll */
+.horizontal-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.horizontal-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Video overlay gradient */
+.video-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 11, 0.2) 0%,
+    rgba(10, 10, 11, 0.1) 40%,
+    rgba(10, 10, 11, 0.7) 85%,
+    rgba(10, 10, 11, 1) 100%
+  );
+}
+
+/* Number counter style */
+.stat-number {
+  font-feature-settings: 'tnum';
+  font-variant-numeric: tabular-nums;
+}
+
+/* Decorative elements */
+.gold-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c99a1a, transparent);
+}
+
+.vertical-gold-line {
+  width: 1px;
+  background: linear-gradient(180deg, transparent, #c99a1a, transparent);
+}
+
+/* Smooth section transitions */
+section {
+  position: relative;
+}
